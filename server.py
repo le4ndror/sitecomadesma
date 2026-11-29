@@ -11,6 +11,7 @@ from http import HTTPStatus
 from http.cookies import CookieError, SimpleCookie
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import json
+import os
 from pathlib import Path
 import re
 import secrets
@@ -251,7 +252,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("command", choices=("run", "set-password"), nargs="?", default="run")
     parser.add_argument("--db", type=Path, default=HERE / "data" / "comadesma.sqlite3")
-    parser.add_argument("--port", type=int, default=8000)
+    parser.add_argument("--port", type=int, default=int(os.environ.get("PORT", 8000)))
     parser.add_argument("--secure-cookie", action="store_true", help="Somente para acesso por HTTPS via proxy local.")
     args = parser.parse_args()
     initialize(args.db)
@@ -265,12 +266,14 @@ def main():
             parser.exit(1, f"{exc}\n")
         print("Senha definida. Sessões anteriores encerradas.")
         return
-    with App(("127.0.0.1", args.port), args.db, args.secure_cookie) as server:
-        print(f"Site disponível localmente em http://127.0.0.1:{server.server_port}", flush=True)
+    host = "0.0.0.0" if "PORT" in os.environ else "127.0.0.1"
+    with App((host, args.port), args.db, args.secure_cookie) as server:
+        print(f"Site disponível em http://{host}:{server.server_port}", flush=True)
         try:
             server.serve_forever()
         except KeyboardInterrupt:
             pass
+
 
 
 if __name__ == "__main__":
