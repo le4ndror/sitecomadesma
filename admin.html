@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Painel de notícias — COMADESMA Maranguape</title>
+  <link rel="icon" type="image/png" href="assets/logocomadesma.png">
+  <link rel="stylesheet" href="styles.css">
+  <script src="admin.js" defer></script>
+</head>
+<body class="admin-page">
+  <header class="header"><div class="wrap masthead">
+    <a class="brand" href="index.html">
+      <img src="assets/logocomadesma.png" width="62" height="62" alt="">
+      <span><strong>COMADESMA</strong><small>MARANGUAPE</small></span>
+    </a>
+    <a class="login-link" href="index.html"><span aria-hidden="true">←</span> Voltar ao site</a>
+  </div></header>
+  <main class="wrap admin">
+    <section class="admin-card login-card" id="login-panel" aria-labelledby="login-title">
+      <div class="login-emblem">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 1 1 8 0v3m-4 4v3"/></svg>
+      </div>
+      <p class="admin-kicker">Área administrativa</p>
+      <h1 id="login-title">Entrar no painel</h1>
+      <p class="login-intro">Acesse sua conta para gerenciar as notícias e os eventos da igreja.</p>
+      <p class="admin-status" id="admin-status" role="status">Conectando ao servidor…</p>
+      <form id="login-form" class="stack" method="post" hidden>
+        <label>Usuário<input name="username" autocomplete="username" required maxlength="32"></label>
+        <label>Senha<input name="password" type="password" autocomplete="current-password" required maxlength="128"></label>
+        <button class="button">Entrar <span aria-hidden="true">→</span></button>
+      </form>
+    </section>
+    <div id="dashboard" hidden>
+      <div class="dashboard-hero">
+        <p class="admin-kicker">Área administrativa</p>
+        <h1>Painel de notícias</h1>
+        <p>Publique e organize as notícias e os eventos da igreja.</p>
+      </div>
+      <div class="admin-toolbar">
+        <p class="admin-status" id="dashboard-status" role="status"></p>
+        <button id="logout" class="button button--outline" type="button">Sair do painel</button>
+      </div>
+      <div class="admin-columns">
+        <section class="admin-card">
+          <h2 id="form-heading" tabindex="-1">Nova notícia</h2>
+          <form id="news-form" class="stack" method="post">
+            <label>Título<input name="title" maxlength="140" required></label>
+            <label>Descrição do evento<textarea name="description" rows="6" maxlength="5000" required></textarea></label>
+            <label>Imagem <span class="field-hint" id="image-hint">JPG, PNG ou WebP · até 5 MB</span>
+              <input name="image" type="file" accept="image/jpeg,image/png,image/webp" aria-describedby="image-hint" required>
+            </label>
+            <img class="admin-preview" id="image-preview" alt="Prévia da imagem" hidden>
+            <div class="admin-actions">
+              <button class="button" id="save-news">Publicar notícia</button>
+              <button class="button button--outline" id="cancel-edit" type="button" hidden>Cancelar edição</button>
+            </div>
+          </form>
+        </section>
+        <section class="admin-card">
+          <h2>Notícias publicadas</h2>
+          <ul class="admin-list" id="admin-list"></ul>
+        </section>
+      </div>
+    </div>
+  </main>
+</body>
+</html>
